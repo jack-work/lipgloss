@@ -367,6 +367,10 @@ func (t *Table) String() string {
 		Render(strings.TrimSuffix(sb.String(), "\n"))
 }
 
+func (t *Table) Layout() (widths, heights []int) {
+	return append([]int(nil), t.widths...), append([]int(nil), t.heights...)
+}
+
 // computeHeight computes the height of the table in its current configuration.
 func (t *Table) computeHeight() int {
 	hasHeaders := len(t.headers) > 0
